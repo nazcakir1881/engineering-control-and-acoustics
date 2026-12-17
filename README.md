@@ -33,7 +33,3 @@ A lumped-parameter simulation coupling an acoustic Helmholtz resonator to a piez
 * Frequency sweep of amplified cavity pressure amplitude relative to incident acoustic pressure.
 * Open-circuit voltage and RMS harvested power ($\mu\text{W}$) at the optimal impedance-matched load resistor.
 
----
-
-## Contact
-Feel free to reach out regarding summer research internships, control/simulation collaborations, or Erasmus+ projects.
