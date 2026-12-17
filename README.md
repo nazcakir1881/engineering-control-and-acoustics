@@ -36,12 +36,14 @@ A lumped-parameter simulation coupling an acoustic Helmholtz resonator to a piez
 
 A database-backed task queue designed to handle concurrent background workers safely without race conditions, combining row-level locking with optimized JSON indexing.
 
+## 3. MySQL High-Concurrency Job Engine & Task Queue
+**File:** `mysql_high_concurrency_job_engine.sql`  
+**Tools:** MySQL 8.0+ (InnoDB)
+
+A database-backed task queue designed to handle concurrent background workers safely without race conditions, combining row-level locking with optimized JSON indexing.
+
 ### Key Features
 * **Schema & Indexing:** Composite polling index (`status`, `priority`, `job_id`) for fast queue retrieval and a multi-valued index on JSON array attributes (`$.tags`) for efficient `MEMBER OF()` lookups.
 * **Lock-Free Worker Polling:** Uses `SELECT ... FOR UPDATE SKIP LOCKED` inside an explicit transaction so multiple workers can claim pending high-priority jobs concurrently without blocking each other.
 * **Atomic Audit Sync:** Updates client job counts and total spend using `INSERT ... ON DUPLICATE KEY UPDATE` with an `AS new_data` alias.
 * **Execution Plan Analysis:** Includes an `EXPLAIN ANALYZE` query to inspect index usage on JSON tag searches.
-* Open-circuit voltage and RMS harvested power ($\mu\text{W}$) at the optimal impedance-matched load resistor.
-
-* 
-
